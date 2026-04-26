@@ -1,18 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Registro</title>
-</head>
+<!doctype html>
+<html lang="es">
+<head><meta charset="UTF-8" /><title>Registro</title></head>
 <body>
   <h1>Registro</h1>
-  <% if (typeof error !== 'undefined') { %>
-    <p style="color:red"><%= error %></p>
-  <% } %>
+  <% if (error) { %><p style="color:red"><%= error %></p><% } %>
   <form method="post" action="/register">
-    <input type="text" name="username" placeholder="Usuario" required>
-    <input type="password" name="password" placeholder="Contraseña" required>
-    <button type="submit">Registrar</button>
+    <label>Usuario <input name="username" /></label><br/>
+    <label>Contraseña <input name="password" type="password" /></label><br/>
+    <button type="submit">Crear</button>
   </form>
-  <a href="/login">Iniciar sesión</a>
+  <a href="/">Volver</a>
 </body>
 </html>

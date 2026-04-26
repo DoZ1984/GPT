@@ -7,35 +7,26 @@ beforeAll(() => {
   app = require('../server');
 });
 
-test('register and login user', async () => {
+test('flujo base de Grand Text Auto', async () => {
   const agent = request.agent(app);
-  await agent
-    .post('/register')
-    .send('username=test&password=pass')
-    .expect(302);
-  const res = await agent
-    .post('/login')
-    .send('username=test&password=pass');
-  expect(res.status).toBe(302);
 
-  await agent
-    .post('/score')
-    .send({ time: 5, mode: 'single' })
-    .expect(200);
+  await agent.post('/register').send('username=test&password=pass').expect(302);
+  await agent.post('/login').send('username=test&password=pass').expect(302);
 
-  await agent
-    .post('/score')
-    .send({ time: 6, mode: 'multi' })
-    .expect(200);
+  const gamePage = await agent.get('/game').expect(200);
+  expect(gamePage.text).toContain('Grand Text Auto');
+  expect(gamePage.text).toContain('Mapa táctico');
 
-  const scorePage = await agent.get('/scores');
-  expect(scorePage.text).toContain('test');
+  const missionResponse = await agent.post('/game/command').send('command=mission').expect(200);
+  expect(missionResponse.text).toContain('Nueva misión');
 
-  const singlePage = await agent.get('/scores?mode=single');
-  expect(singlePage.text).toContain('single');
-  expect(singlePage.text).not.toMatch(/<td>multi<\/td>/);
+  const attackResponse = await agent.post('/game/command').send('command=attack').expect(200);
+  expect(attackResponse.text).toMatch(/Atacaste|ya est/);
 
-  const textRes = await agent.get('/text');
-  expect(textRes.status).toBe(200);
-  expect(textRes.text.length).toBeGreaterThan(0);
+  const buyResponse = await agent.post('/game/command').send('command=buy apartment').expect(200);
+  expect(buyResponse.text).toContain('Compraste propiedad');
+
+  const state = await agent.get('/api/state').expect(200);
+  expect(state.body).toHaveProperty('zone');
+  expect(state.body).toHaveProperty('inventory');
 });

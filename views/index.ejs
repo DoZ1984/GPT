@@ -1,21 +1,24 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="es">
 <head>
-  <title>Too Type Too Furious</title>
+  <meta charset="UTF-8" />
+  <title>Grand Text Auto</title>
+  <style>
+    body { font-family: monospace; background:#0d0d0d; color:#e7f5ff; max-width:900px; margin:2rem auto; }
+    a { color:#80ffdb; }
+    .box { border:1px solid #2d2d2d; padding:1rem; margin:1rem 0; background:#141414; }
+  </style>
 </head>
 <body>
-  <% if (user) { %>
-    <p>Bienvenido, <%= user.username %> | <a href="/logout">Salir</a></p>
-    <h2>Elige modalidad</h2>
-    <ul>
-      <li><a href="/single">Juego individual</a></li>
-      <li><a href="/multi">Carrera multijugador</a></li>
-      <li><a href="/scores">Clasificación global</a></li>
-      <li><a href="/scores?mode=single">Ranking individual</a></li>
-      <li><a href="/scores?mode=multi">Ranking multijugador</a></li>
-    </ul>
-  <% } else { %>
-    <a href="/login">Iniciar sesión</a> | <a href="/register">Registrarse</a>
-  <% } %>
+  <h1>Grand Text Auto</h1>
+  <div class="box">
+    <p>MUD urbano en modo texto: pelea con NPCs, compra propiedades, completa misiones y escala en la ciudad.</p>
+    <% if (user) { %>
+      <p>Sesión: <strong><%= user.username %></strong></p>
+      <p><a href="/game">Entrar al juego</a> · <a href="/logout">Cerrar sesión</a></p>
+    <% } else { %>
+      <p><a href="/register">Crear cuenta</a> · <a href="/login">Iniciar sesión</a></p>
+    <% } %>
+  </div>
 </body>
 </html>

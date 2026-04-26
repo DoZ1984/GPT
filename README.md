@@ -1,28 +1,40 @@
-# Too Type Too Furious
+# Grand Text Auto
 
-Aplicación web de carreras de mecanografía. Permite registro de usuarios y jugar en modo individual o multijugador con un ranking de mejores tiempos.
+Juego web tipo **MUD** en español, ambientado en una ciudad criminal en modo texto.
 
-## Requisitos
+## Características
 
-- Node.js
+- Registro e inicio de sesión.
+- Mapa textual con zonas conectadas.
+- Rostro ASCII del jugador según su salud.
+- Combate contra NPCs con sistema de daño y recompensa.
+- Inventario con armas y consumibles.
+- Compra de propiedades (`apartment`, `garage`).
+- Misiones principales con recompensas y progreso persistente.
 
-## Uso
+## Comandos dentro del juego
 
-Instalar dependencias y ejecutar el servidor:
+- `help`
+- `status`
+- `map`
+- `move <zona>`
+- `attack [npc]`
+- `heal`
+- `buy <item>`
+- `mission`
+- `complete`
+- `inventory`
+
+## Ejecutar
 
 ```bash
 npm install
 npm start
 ```
 
-Abrir `http://localhost:3000` en el navegador.
+Abrir `http://localhost:3000`.
 
-La clasificación de mejores tiempos está disponible en `/scores` con filtros
-`?mode=single` o `?mode=multi`.
-
-El texto de cada partida individual se obtiene desde `/text`.
-
-Ejecutar pruebas:
+## Pruebas
 
 ```bash
 npm test
