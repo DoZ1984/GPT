@@ -34,6 +34,12 @@ npm start
 
 Abrir `http://localhost:3000`.
 
+Desarrollo (auto-reload):
+
+```bash
+npm run dev
+```
+
 ## Pruebas
 
 ```bash
