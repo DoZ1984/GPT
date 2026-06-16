@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grand Text Auto | Juego</title>
+  <style>
+    body { font-family: monospace; background:#0a0f12; color:#d9faff; margin:1.5rem; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; }
+    .panel { border:1px solid #204860; background:#0f1d25; padding:1rem; border-radius:6px; }
+    pre { margin:0; color:#9cffd0; }
+    input { width:75%; font-family: monospace; padding:0.4rem; }
+    button { padding:0.45rem 0.8rem; }
+    .message { color:#ffe9a8; }
+  </style>
+</head>
+<body>
+  <h1>Grand Text Auto</h1>
+  <p>Jugador: <strong><%= user.username %></strong> · <a href="/logout">Cerrar sesión</a></p>
+  <p class="message"><%= message %></p>
+
+  <form method="post" action="/game/command">
+    <input name="command" autofocus placeholder="Ej: mission, move Puerto, attack, buy apartment" />
+    <button type="submit">Ejecutar</button>
+  </form>
+
+  <div class="grid" style="margin-top:1rem;">
+    <section class="panel">
+      <h3>Mapa táctico</h3>
+      <pre><%= mapAscii %></pre>
+    </section>
+    <section class="panel">
+      <h3>Rostro del jugador</h3>
+      <pre><%= playerFace %></pre>
+    </section>
+    <section class="panel">
+      <h3>Estado</h3>
+      <ul>
+        <li>Zona: <%= state.zone %></li>
+        <li>HP: <%= state.hp %>/<%= state.maxHp %></li>
+        <li>Cash: $<%= state.cash %></li>
+        <li>Wanted: <%= state.wanted %></li>
+        <li>Propiedades: <%= state.properties.length ? state.properties.join(', ') : 'ninguna' %></li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h3>Inventario</h3>
+      <ul>
+        <% if (!inventoryItems.length) { %>
+          <li>Vacío</li>
+        <% } %>
+        <% inventoryItems.forEach(item => { %>
+          <li><%= item %></li>
+        <% }) %>
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:1rem;">
+    <h3>Misiones principales</h3>
+    <ul>
+      <% missionCatalog.forEach(mission => { %>
+        <li><%= mission.title %> — <%= mission.objective %> (Recompensa: $<%= mission.reward %>)</li>
+      <% }) %>
+    </ul>
+    <p>Comandos sugeridos: <code>help</code>, <code>mission</code>, <code>complete</code>, <code>attack</code>, <code>buy apartment</code>.</p>
+  </section>
+</body>
+</html>
